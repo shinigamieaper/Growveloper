@@ -53,11 +53,8 @@ export default async function StartPage({
           <h1 className="heading-font mb-3 text-3xl font-bold text-text-primary md:text-4xl">
             {data?.pageHeadline ?? "Book a Free Consultation"}
           </h1>
-          <p className="mb-6 text-text-secondary">
+          <p className="mb-12 text-text-secondary">
             {data?.pageDescription ?? "Tell us about your project and we'll map out the clearest path to growth."}
-          </p>
-          <p className="mb-12 text-sm text-text-tertiary opacity-80">
-            We've helped companies achieve 3.6x above-benchmark conversion rates.
           </p>
         </div>
         <Suspense fallback={null}>
