@@ -69,7 +69,7 @@ export const ABOUT_BOOKING: AboutLink = {
 export const ABOUT_TRACK_TABS: AboutTrackTab[] = [
   { key: "dev", label: "Development" },
   { key: "marketing", label: "Marketing" },
-  { key: "growth", label: "Growth Engineering" },
+  { key: "growth", label: "GTM Engineering" },
 ];
 
 /* ?track= values. Anything else shows the combined view. */
@@ -81,6 +81,8 @@ export const ABOUT_TRACK_PARAM_ALIASES: Record<string, AboutTrackKey> = {
   marketer: "marketing",
   growth: "growth",
   "growth-engineering": "growth",
+  gtm: "growth",
+  "gtm-engineering": "growth",
 };
 
 export function resolveAboutTrack(value: string | string[] | undefined): AboutTrackKey | null {
@@ -99,6 +101,7 @@ const VIP_LIVE = { label: "Live site", href: "https://www.vipcreative.studio", e
 const BBSL_CASE = { label: "Case study", href: "/work/baye-business-solutions" };
 const BBSL_LIVE = { label: "Live site", href: "https://bayebusinesssolutions.com", external: true };
 const GV_CODE = { label: "Code", href: "https://github.com/shinigamieaper/Growveloper", external: true };
+const GTM_LAB = { label: "The write-up and code", href: "https://github.com/shinigamieaper/growveloper-gtm-lab", external: true };
 
 /* --- The four views --- */
 
@@ -312,12 +315,32 @@ const GROWTH: AboutViewData = {
   howIWork:
     "I build the campaign, build the landing page it points to, and wire the tracking that proves it worked.",
   stats: [
+    { value: "593", label: "Business owners messaged by the outbound system I built", source: "Since 31 Oct 2026" },
+    { value: "3", label: "Calls booked and a paying client from it", source: "My outbound system" },
+    { value: "721", label: "Named owners found across 1,837 companies with Clay", source: "589 usable emails" },
     { value: "$10M+", label: "In managed growth", source: "A credit union's deposit push" },
     { value: "2", label: "Product launches, from positioning to landing page", source: "VIP Creative Studio" },
     { value: "250", label: "Credit-card applications in one month, tracked end to end", source: "A US credit union" },
   ],
   projectsHeading: "Where I closed the loop",
   projects: [
+    {
+      id: "gtm-outbound",
+      client: "My outbound system",
+      period: "Oct 2026 to now",
+      title: "Outbound built in Claude Code, with Clay inside it",
+      summary:
+        "It finds owners in Sales Navigator and Clay, reads each business's own site and ads to prove a real problem, writes one message per person, has a separate checker read every message, and sends at human pace from warmed-up mailboxes and my own LinkedIn. 593 owners messaged, 25 wrote back, 3 calls booked and a paying client.",
+      visual: {
+        kind: "image",
+        src: "/images/about/gtm-lab",
+        width: 1140,
+        height: 641,
+        alt: "Diagram of the Clay owner-finding numbers from the GTM lab",
+        frame: "screen",
+      },
+      links: [GTM_LAB],
+    },
     {
       id: "bbsl-growth",
       client: "Baye Business Solutions",
@@ -360,6 +383,7 @@ const GROWTH: AboutViewData = {
     { group: "Measure", items: ["GA4", "Tag Manager, server and client side", "Consent Mode v2", "Clarity", "Looker Studio"] },
     { group: "Grow", items: ["Google Ads", "Meta Ads", "Technical SEO", "AI search"] },
     { group: "Follow up", items: ["Zoho nurture sequences", "Mailchimp", "Resend"] },
+    { group: "Outbound", items: ["Claude Code", "Clay", "LinkedIn Sales Navigator", "Gmail API", "Cal.com"] },
   ],
 };
 

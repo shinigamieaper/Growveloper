@@ -121,7 +121,7 @@ export function buildPersonSchema(opts: { jobTitle?: string | null; image?: stri
     name: FOUNDER_NAME,
     alternateName: FOUNDER_ALT_NAME,
     url: `${SITE_URL}/about`,
-    jobTitle: opts.jobTitle ?? "Growth Engineer. Developer. Marketer.",
+    jobTitle: opts.jobTitle ?? "GTM Engineer. Developer. Marketer.",
     image: opts.image ?? undefined,
     worksFor: orgRef,
     knowsAbout: KNOWS_ABOUT,
