@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   experimental: {
     cacheComponents: true,
   },
+  // Default lifetime for every "use cache" query. Next's own default is 15
+  // minutes, which rebuilt pages all day and used up Vercel's free compute.
+  // Sanity edits now show within a day, or at once after a redeploy.
+  cacheLife: {
+    default: {
+      stale: 60 * 5,
+      revalidate: 60 * 60 * 24,
+      expire: 60 * 60 * 24 * 365,
+    },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
